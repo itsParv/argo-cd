@@ -1,0 +1,44 @@
+cmpserver/plugin/runlocal_test.go
+  s_0df345bd8f3371::t_445f02e0eaa8bc 1-44
+cmd/argocd/commands/render_creds_test.go
+  s_0df345bd8f3371::t_5f0909cf6000f0 1-122
+cmd/argocd/commands/render_clone.go
+  s_0df345bd8f3371::t_da151ff4df5340 1-229
+cmpserver/plugin/testdata/runlocal-echo/plugin.yaml
+  s_0df345bd8f3371::t_c51534dd4c7366 1-19
+cmd/argocd/commands/render_generate.go
+  s_0df345bd8f3371::t_74c8b53f43625b 5-7,9-10,12,15-16,18-20,24-29,34-80,82-140,142-185,187,189,191
+  s_0df345bd8f3371::t_590371cbdaaddf 30-31,81,141,188,190
+  s_0df345bd8f3371::t_aff500889b1a4c 32-33
+  s_0df345bd8f3371::t_6a93b344909bc8 186
+cmpserver/plugin/plugin.go
+  s_0df345bd8f3371::t_4fe5f91725af65 280-311
+docs/operator-manual/rendering-manifests-offline.md
+  s_0df345bd8f3371::t_f35fe3d20884c1 1-148
+cmd/argocd/commands/render_creds.go
+  s_0df345bd8f3371::t_d09e1f1c42e85a 1-30,32-388
+  s_0df345bd8f3371::t_03097b21cc2cfd 31
+cmd/argocd/commands/app_render_test.go
+  s_0df345bd8f3371::t_8b19d02c3681d3 1-107,109-147
+  s_0df345bd8f3371::t_d629af0b66ad7c 108
+docs/user-guide/commands/argocd_app.md
+  s_0df345bd8f3371::t_ada545877e8883 92
+docs/user-guide/commands/argocd_app_render.md
+  s_0df345bd8f3371::t_5834ec43bdb7bc 1-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.19",
+  "base_commit_sha": "7b0a5c0a91b854c1dd6439dc5ef63daef7fee6c2",
+  "prompts": {},
+  "sessions": {
+    "s_0df345bd8f3371": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b298093-5000-481b-a62e-cc83b51249a7",
+        "model": "orange-horse"
+      },
+      "human_author": "parvkamal1 <parv.kamal@1mg.com>"
+    }
+  }
+}
