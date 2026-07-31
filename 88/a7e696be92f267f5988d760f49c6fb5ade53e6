@@ -1,0 +1,31 @@
+cmd/argocd/commands/render_generate.go
+  s_0df345bd8f3371::t_21316212b6df6b 1-14,19-24
+  s_0df345bd8f3371::t_578b2bf047ddcf 15-18
+cmd/argocd/commands/app.go
+  s_0df345bd8f3371::t_398ff1f2403816 100
+cmd/argocd/commands/app_render.go
+  s_0df345bd8f3371::t_a8f6a972e7331d 5
+  s_0df345bd8f3371::t_45c982594512fe 26-36
+  s_0df345bd8f3371::t_683f42fe0b42ac 107
+  s_0df345bd8f3371::t_7fb0b1c88e4ab8 131-132,138
+  s_0df345bd8f3371::t_82ea2b68336fc2 135
+  s_0df345bd8f3371::t_f3d0460d0a2116 1-4,6-25,37-106,108-130,133-134,136-137,139-171
+cmd/argocd/commands/render_output.go
+  s_0df345bd8f3371::t_ff1256095ae4e6 1-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.19",
+  "base_commit_sha": "88a7e696be92f267f5988d760f49c6fb5ade53e6",
+  "prompts": {},
+  "sessions": {
+    "s_0df345bd8f3371": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b298093-5000-481b-a62e-cc83b51249a7",
+        "model": "orange-horse"
+      },
+      "human_author": "parvkamal1 <parv.kamal@1mg.com>"
+    }
+  }
+}
