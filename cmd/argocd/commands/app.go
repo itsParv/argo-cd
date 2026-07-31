@@ -2804,6 +2804,12 @@ func NewApplicationManifestsCommand(clientOpts *argocdclient.ClientOptions) *cob
 		local           string
 		localRepoRoot   string
 		appNamespace    string
+		// --offline path: renders manifests without contacting the ArgoCD
+		// API server or reposerver. See app_manifest_offline.go and #28942.
+		offline           bool
+		offlineFile       string
+		offlineLocalRepos []string
+		offlineRepoCreds  string
 	)
 	command := &cobra.Command{
 		Use:   "manifests APPNAME",
@@ -2823,6 +2829,24 @@ func NewApplicationManifestsCommand(clientOpts *argocdclient.ClientOptions) *cob
   		`),
 		Run: func(c *cobra.Command, args []string) {
 			ctx := c.Context()
+
+			// Offline mode: bypasses server/reposerver entirely. Loads the
+			// Application from --file and renders in-process. No APPNAME
+			// positional is required; flags like --source-names or
+			// --revisions still apply to the source list read from the file.
+			if offline {
+				if len(args) > 0 {
+					errors.Fatal(errors.ErrorGeneric, "APPNAME must not be provided with --offline; use --file instead")
+				}
+				err := renderOffline(ctx, offlineOptions{
+					file:              offlineFile,
+					localRepoMappings: offlineLocalRepos,
+					repoCredsFile:     offlineRepoCreds,
+					revisionOverride:  revision,
+				})
+				errors.CheckError(err)
+				return
+			}
 
 			if len(args) != 1 {
 				c.HelpFunc()(c, args)
@@ -2951,6 +2975,11 @@ func NewApplicationManifestsCommand(clientOpts *argocdclient.ClientOptions) *cob
 	command.Flags().StringArrayVar(&sourceNames, "source-names", []string{}, "List of source names. Default is an empty array.")
 	command.Flags().StringVar(&local, "local", "", "If set, show locally-generated manifests. Value is the absolute path to app manifests within the manifest repo. Example: '/home/username/apps/env/app-1'.")
 	command.Flags().StringVar(&localRepoRoot, "local-repo-root", ".", "Path to the local repository root. Used together with --local allows setting the repository root. Example: '/home/username/apps'.")
+	// Offline rendering flags: no server, no cluster, no reposerver.
+	command.Flags().BoolVar(&offline, "offline", false, "Render manifests fully offline from a local Application YAML file. Requires --file. Does not contact the ArgoCD API server or reposerver.")
+	command.Flags().StringVarP(&offlineFile, "file", "f", "", "Path to an Application YAML file. Used with --offline.")
+	command.Flags().StringArrayVar(&offlineLocalRepos, "local-repo", nil, "Repeatable mapping of source repoURL to a pre-cloned local checkout, formatted as '<repoURL>=<path>'. Required for every source referenced by the Application when --offline is set.")
+	command.Flags().StringVar(&offlineRepoCreds, "repo-creds", "", "Path to a credentials file used to authenticate Helm/OCI reads during offline rendering. Accepts either an ArgoCD repository/repo-creds Secret YAML or a slim 'repositories:' YAML; format is autodetected.")
 	return command
 }
 
