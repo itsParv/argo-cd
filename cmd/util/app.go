@@ -594,6 +594,20 @@ func readAppsFromURI(fileURL string, apps *[]*argoappv1.Application) error {
 	return readApps(yml, apps)
 }
 
+// ReadAppsFromURI reads one or more Applications from a local file, a remote http(s) URL, or stdin
+// (when fileURL is "-" or empty). It is used by commands that operate directly on an Application
+// manifest without contacting the API server, such as `argocd app render`.
+func ReadAppsFromURI(fileURL string) ([]*argoappv1.Application, error) {
+	if fileURL == "-" || fileURL == "" {
+		return constructAppsFromStdin()
+	}
+	apps := make([]*argoappv1.Application, 0)
+	if err := readAppsFromURI(fileURL, &apps); err != nil {
+		return nil, err
+	}
+	return apps, nil
+}
+
 func constructAppsFromStdin() ([]*argoappv1.Application, error) {
 	apps := make([]*argoappv1.Application, 0)
 	// read stdin
