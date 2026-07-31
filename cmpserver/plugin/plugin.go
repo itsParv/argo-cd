@@ -277,6 +277,38 @@ func (s *Service) generateManifest(ctx context.Context, appDir string, envEntrie
 	}, err
 }
 
+// RunLocal executes a Config Management Plugin's Init (if any) then
+// Generate command against appDir and returns the split YAML manifests.
+//
+// This is a signal-safe, in-process mirror of Service.generateManifest
+// intended for callers that already have the plugin's config loaded and
+// the application source materialised on disk — for example the offline
+// `argocd app render` subcommand.  It does not stream over gRPC, does not
+// tar-copy the source, and does not consult the env-provider integration.
+// Everything else — timeout handling, group-kill on ctx.Done, YAML split
+// via kube.SplitYAMLToString — matches the sidecar behaviour so output is
+// byte-equivalent to what the reposerver would produce for the same input.
+func RunLocal(ctx context.Context, config *PluginConfig, appDir string, envEntries []*apiclient.EnvEntry) ([]string, error) {
+	if config == nil {
+		return nil, errors.New("nil plugin config")
+	}
+	env := append(os.Environ(), environ(envEntries)...)
+	if len(config.Spec.Init.Command) > 0 {
+		if _, err := runCommand(ctx, config.Spec.Init, appDir, env); err != nil {
+			return nil, fmt.Errorf("plugin init: %w", err)
+		}
+	}
+	out, err := runCommand(ctx, config.Spec.Generate, appDir, env)
+	if err != nil {
+		return nil, fmt.Errorf("plugin generate: %w", err)
+	}
+	manifests, err := kube.SplitYAMLToString([]byte(out))
+	if err != nil {
+		return nil, fmt.Errorf("split plugin output: %w", err)
+	}
+	return manifests, nil
+}
+
 type MatchRepositoryStream interface {
 	Stream
 	SendAndClose(response *apiclient.RepositoryResponse) error

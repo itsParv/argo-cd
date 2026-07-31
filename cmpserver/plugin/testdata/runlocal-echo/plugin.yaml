@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ConfigManagementPlugin
+metadata:
+  name: runlocal-echo
+spec:
+  version: v1.0
+  generate:
+    command: [bash, -c]
+    args:
+      - |
+        cat <<'EOF'
+        apiVersion: apps/v1
+        kind: Deployment
+        metadata:
+          name: echoed
+          namespace: default
+        spec:
+          replicas: 1
+        EOF
