@@ -1,0 +1,30 @@
+cmd/argocd/commands/app.go
+  s_a3bf330dd0db7c::t_14b41dec914eb0 2978-2982
+  s_a3bf330dd0db7c::t_b76ff8026b8bdc 2807-2812
+  s_a3bf330dd0db7c::t_dc1fcd14dd53ce 2833-2850
+cmd/argocd/commands/app_manifest_offline_test.go
+  s_a3bf330dd0db7c::t_93eaa69bc9ae71 1-235,244-245,247-297
+  s_a3bf330dd0db7c::t_44ae86c12d6b67 236-243,246
+cmd/argocd/commands/app_manifest_offline.go
+  s_a3bf330dd0db7c::t_8516ac4dce2fd5 1-465
+docs/user-guide/offline-manifest-rendering.md
+  s_a3bf330dd0db7c::t_220fb96ff3f0ac 1-163
+cmd/argocd/commands/app_manifest_offline_e2e_test.go
+  s_a3bf330dd0db7c::t_8efc079966b195 1-516
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.19",
+  "base_commit_sha": "63533c1f56ca41e478ee8ed254a04d218136c61e",
+  "prompts": {},
+  "sessions": {
+    "s_a3bf330dd0db7c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8a06b212-853f-4e12-80cd-3df9f8d83c48",
+        "model": "pink-sheep"
+      },
+      "human_author": "parvkamal1 <parv.kamal@1mg.com>"
+    }
+  }
+}

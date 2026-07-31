@@ -1,0 +1,25 @@
+cmd/argocd/commands/app_render.go
+  s_cc6098eda87318::t_42828e46ac3026 446
+  s_cc6098eda87318::t_fd3c9150d3a771 422-423,452-454,457,462-474
+  s_cc6098eda87318::t_2d6e0719e66c62 1-421,424-445,447-451,455-456,458-461,475-478
+cmd/argocd/commands/app.go
+  s_cc6098eda87318::t_1bc75c542c3cde 88
+cmd/argocd/commands/app_render_test.go
+  s_cc6098eda87318::t_64c246dfb9992d 1-359
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.19",
+  "base_commit_sha": "5c673dd0c92a679da5ab53c45f59c570b68fcabd",
+  "prompts": {},
+  "sessions": {
+    "s_cc6098eda87318": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d05564d8-39d8-4e8b-b6ea-3801b523e7d2",
+        "model": "violet-panther"
+      },
+      "human_author": "parvkamal1 <parv.kamal@1mg.com>"
+    }
+  }
+}
