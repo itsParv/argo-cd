@@ -1,0 +1,39 @@
+cmd/argocd/commands/app_render_test.go
+  s_36f614ac4f4764::t_2a9d54836e7745 1-44,49,51-53,55-61,63-65,67-71,74-83,85-86,88-92,95-104,106-108,137-140,145-174,182-192
+  s_36f614ac4f4764::t_e88d3430bb9cc0 45-48,50,54,62,66,72-73,84,87,93-94,105,109-136,141-144,175-181
+cmd/argocd/commands/app_render_cli_integration_test.go
+  s_36f614ac4f4764::t_05056fbfca5f37 136-140
+  s_36f614ac4f4764::t_63a7cc735362cb 1-36,39-46,48,55-135,141-222
+  s_36f614ac4f4764::t_a719513b672ac6 37-38,47,49-54
+cmd/argocd/commands/app.go
+  s_36f614ac4f4764::t_63193ff87f2dd8 88
+cmd/util/app.go
+  s_36f614ac4f4764::t_20ab6b0dbcd322 597-610
+cmd/argocd/commands/app_render.go
+  s_36f614ac4f4764::t_fb38c82d783244 28,32-35
+  s_36f614ac4f4764::t_d43e13882f042f 383-386
+  s_36f614ac4f4764::t_85184eb1eca13b 39-47,49,254-266
+  s_36f614ac4f4764::t_97fd6c603559af 1-27,29-31,36-38,48,50-148,150-253,267-296,298-382,387-396
+  s_36f614ac4f4764::t_0967e489866042 149
+  s_36f614ac4f4764::t_9ba4006ba63334 297
+docs/user-guide/commands/argocd_app.md
+  s_36f614ac4f4764::t_29ddee382b5fb7 92
+docs/user-guide/commands/argocd_app_render.md
+  s_36f614ac4f4764::t_9b6a5d62696ac8 1-105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.19",
+  "base_commit_sha": "161d925952b25cf7390b50543b8bf9923dbed77e",
+  "prompts": {},
+  "sessions": {
+    "s_36f614ac4f4764": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9e639dae-dfab-433d-aaaa-ac10613ed593",
+        "model": "blue-iguana"
+      },
+      "human_author": "parvkamal1 <parv.kamal@1mg.com>"
+    }
+  }
+}
