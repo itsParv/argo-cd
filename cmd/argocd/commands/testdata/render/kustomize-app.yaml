@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: test-kustomize-app
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/example/repo
+    path: .
+    targetRevision: HEAD
+    kustomize:
+      namePrefix: prod-
+      commonLabels:
+        env: production
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: production

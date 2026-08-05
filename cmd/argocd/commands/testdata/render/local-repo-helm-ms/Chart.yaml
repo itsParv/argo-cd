@@ -1,0 +1,5 @@
+apiVersion: v2
+name: multi-source-chart
+description: A Helm chart for multi-source testing
+version: 0.1.0
+appVersion: "1.0"

@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: test-multi-source-app
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/example/values-repo
+      targetRevision: HEAD
+      ref: values
+    - repoURL: https://github.com/example/chart-repo
+      path: .
+      targetRevision: HEAD
+      helm:
+        valueFiles:
+          - $values/common/values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default

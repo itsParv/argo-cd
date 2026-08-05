@@ -1,0 +1,6 @@
+replicaCount: 5
+image:
+  repository: custom-registry/my-app
+  tag: "override-v2"
+service:
+  port: 9090

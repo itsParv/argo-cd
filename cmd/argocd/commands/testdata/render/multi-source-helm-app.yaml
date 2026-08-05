@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: multi-source-helm
+spec:
+  project: default
+  sources:
+    - repoURL: file:///tmp/values-repo
+      targetRevision: HEAD
+      ref: values
+    - repoURL: file:///tmp/chart-repo
+      path: .
+      targetRevision: HEAD
+      helm:
+        releaseName: ms-app
+        valueFiles:
+          - $values/override.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: production

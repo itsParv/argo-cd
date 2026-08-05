@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: test-helm-app
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/example/repo
+    path: .
+    targetRevision: HEAD
+    helm:
+      releaseName: my-release
+      values: |
+        replicaCount: 3
+        image:
+          tag: v1.0.0
+      parameters:
+        - name: service.type
+          value: ClusterIP
+      valueFiles:
+        - values-prod.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: production

@@ -1,0 +1,7 @@
+repositories:
+  - repo: https://github.com/example/private-repo
+    username: bot
+    password: secret-token
+  - repo: https://github.com/example/another-repo
+    username: deploy
+    password: another-secret
