@@ -1,0 +1,49 @@
+cmd/argocd/commands/app_render.go
+  s_6c43a2265c0e56::t_1df89283cfb827 267
+  s_6c43a2265c0e56::t_48d60101eaa980 1-266,268-468,473-486,495,498-503,522-527,532-581
+  s_6c43a2265c0e56::t_55f1873514b6a7 469-470
+  s_6c43a2265c0e56::t_e63da3fefc6ab9 528-531
+  s_6c43a2265c0e56::t_ce8d31c04ca39c 471-472,487-494,496-497,504-521
+cmd/argocd/commands/app.go
+  s_6c43a2265c0e56::t_201963fc45c36f 88
+cmd/argocd/commands/app_render_test.go
+  s_6c43a2265c0e56::t_00197267de4c10 341-480
+  s_6c43a2265c0e56::t_4a4182951c5d5d 92,159,161,491-670,676,684-687,690,692-693,696-697,699-722
+  s_6c43a2265c0e56::t_d473452a9c93cc 671-675,677-683,688-689,691,694-695,698
+  s_6c43a2265c0e56::t_f8d3540be1e216 1-4,6,8-25,27,29,32-39,163-284,288-340,481-490
+  s_6c43a2265c0e56::t_a0a47254b420ba 26,28,30
+  s_6c43a2265c0e56::t_5decaba8f3b63e 48,162
+  s_6c43a2265c0e56::t_7f6d9642abadb9 31
+  s_6c43a2265c0e56::t_d2c67c479fe519 59,62-64,80-81,90,95,123-125,147-148,150-157
+  s_6c43a2265c0e56::t_e9d6986b365f63 5
+  s_6c43a2265c0e56::t_477c248bed1b4d 7
+  s_6c43a2265c0e56::t_1f8a2732537733 40-42,45-47
+  s_6c43a2265c0e56::t_1abfcb4308fbc0 49-51,56-58
+  s_6c43a2265c0e56::t_58e5bf3309a283 60-61
+  s_6c43a2265c0e56::t_9a1482a8327c78 65-67,77-79
+  s_6c43a2265c0e56::t_83841e178b7e0b 82-84,87-89
+  s_6c43a2265c0e56::t_98986ff6cb2241 91
+  s_6c43a2265c0e56::t_09de4c5dae506c 93-94
+  s_6c43a2265c0e56::t_bee66425824cae 96-98,120-122
+  s_6c43a2265c0e56::t_b82587884d9459 126-128,144-146
+  s_6c43a2265c0e56::t_91cfe52f74796e 149
+  s_6c43a2265c0e56::t_e343dac1952e47 158
+  s_6c43a2265c0e56::t_deaf9b178e3d3f 160
+  s_6c43a2265c0e56::t_48cd5241a2bdbd 285-287
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "be1cca49246846d92c9973a6095063c5b8ffcb9a",
+  "prompts": {},
+  "sessions": {
+    "s_6c43a2265c0e56": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1e08bcdf-b383-436f-859b-a96f7f322a81",
+        "model": "orange-horse"
+      },
+      "human_author": "parvkamal1 <parv.kamal@1mg.com>"
+    }
+  }
+}
